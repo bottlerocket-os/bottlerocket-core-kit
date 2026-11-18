@@ -16,6 +16,9 @@ ExecStartPre=/usr/bin/test -S /var/lib/kubelet/device-plugins/kubelet.sock
 # Variants that still need those symlinks must use
 # nvidia-k8s-device-plugin-exec-start-conf-compat.
 ExecStart=/usr/bin/nvidia-device-plugin --config-file=/etc/nvidia-k8s-device-plugin/settings.yaml --container-path-root __PREFIX__
+{{#if settings.kubelet-device-plugins.nvidia.disable-health-checks}}
+Environment=DP_DISABLE_HEALTHCHECKS={{#each settings.kubelet-device-plugins.nvidia.disable-health-checks}}{{#unless @first}},{{/unless}}{{this}}{{else}}{{settings.kubelet-device-plugins.nvidia.disable-health-checks}}{{/each}}
+{{/if}}
 RemainAfterExit=true
 {{else}}
 Restart=no
