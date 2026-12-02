@@ -14,8 +14,8 @@ path = "../packages.rs"
 package-name = "kubernetes-1.37"
 
 [[package.metadata.build-package.external-files]]
-url = "https://distro.eks.amazonaws.com/kubernetes-1-37/releases/4/artifacts/kubernetes/v1.37.1/kubernetes-src.tar.gz"
-sha512 = "c71bb2c415095290bb3b95a8638d34762f1b4795d4b5195b7299640a45faa921e39f38cd61d8bee9ea4b501677eb1ed4af13874d2310c54ba4a39affbd24842a"
+url = "https://distro.eks.amazonaws.com/kubernetes-1-37/releases/5/artifacts/kubernetes/v1.37.1/kubernetes-src.tar.gz"
+sha512 = "48e0c6a7893c552fac1a5892d7763ba92c684629d0fe0c0b0ba154bef2aa2eef47dd79b5032f22ad9bc247b902ce504d517f425411caf296b1ccd0cd31d470aa"
 
 [build-dependencies]
 glibc = { path = "../glibc" }
