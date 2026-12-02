@@ -12,12 +12,12 @@ path = "../packages.rs"
 releases-url = "https://sourceware.org/elfutils/ftp/"
 
 [[package.metadata.build-package.external-files]]
-url = "https://sourceware.org/elfutils/ftp/0.196/elfutils-0.196.tar.bz2"
-sha512 = "02a5c1aaeefb6264dd43c52e78612864a51275becf781c309beb398267e1e12f166fd7190a0d09f16e386a5fd14116dc49d1efe5a59191d22df0f46c19a081f7"
+url = "https://sourceware.org/elfutils/ftp/0.197/elfutils-0.197.tar.bz2"
+sha512 = "66287a189cf939216e87781e3376908f5ac7ae0c1ba9f20424bbcf1696257475de736b01727ca3d1eba5c57197e141c6e46633546dd3aac30b7faed9b40f0782"
 
 [[package.metadata.build-package.external-files]]
-url = "https://sourceware.org/elfutils/ftp/0.196/elfutils-0.196.tar.bz2.sig"
-sha512 = "010c92ac6f1bd6f3dee2713a96d9d7a1874f763844511da2f1787c8e8d0da556df1a8432c6d61aa25e996020d23eebcd592a78b800f0bc7e5cc4ba1ddbbc856c"
+url = "https://sourceware.org/elfutils/ftp/0.197/elfutils-0.197.tar.bz2.sig"
+sha512 = "6fa085a7deb99d2ec46f7fcca183f32deeff1bec4fb0516a45aba503b3d675f75a207fcd6019b3117de082fa45a74f9e4dcdc65e14ac07bb819cbaa39d5d4da7"
 
 [build-dependencies]
 glibc = { path = "../glibc" }

@@ -12,12 +12,12 @@ path = "../packages.rs"
 releases-url = "https://invisible-mirror.net/archives/ncurses/current/"
 
 [[package.metadata.build-package.external-files]]
-url = "https://invisible-mirror.net/archives/ncurses/current/ncurses-6.6-20261017.tgz"
-sha512 = "631de8500b72fc716abf16bf0822d822f34167b370658dbc672dba7b456eecb765e5e41cfa1b90d2f967e8bc17b36d717d769e9fc833224e9a34111a89470334"
+url = "https://invisible-mirror.net/archives/ncurses/current/ncurses-6.6-20261128.tgz"
+sha512 = "a2b4a340ecf4d11c66d445a93bca74d425f7b8e758f1570834e206f055971a9b37949486161733017443f4b0c179f4285a293787e9d7fa0eadaf99a016713646"
 
 [[package.metadata.build-package.external-files]]
-url = "https://invisible-mirror.net/archives/ncurses/current/ncurses-6.6-20261017.tgz.asc"
-sha512 = "f15c118b244202da46cce681a1db1bc50d354173bf4f3daba08ce4d2f05fa666017da3fdef20133fbc9213f914cc4a4a4a15644616e4a2eb027d90a7ce8168c4"
+url = "https://invisible-mirror.net/archives/ncurses/current/ncurses-6.6-20261128.tgz.asc"
+sha512 = "ec9a40d9da87d12992093881071761eda2936feb13fc8b449a3b9474967f55a6d171dcbe37d60db3d702ad22ecf2dde4e7862679c4343ed7210c1d68c06536b7"
 
 [build-dependencies]
 glibc = { path = "../glibc" }

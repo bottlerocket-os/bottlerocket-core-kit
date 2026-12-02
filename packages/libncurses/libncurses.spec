@@ -1,5 +1,5 @@
 %global ncurses_ver 6.6
-%global ncurses_rev 20261017
+%global ncurses_rev 20261128
 
 Name: %{_cross_os}libncurses
 Version: %{ncurses_ver}
