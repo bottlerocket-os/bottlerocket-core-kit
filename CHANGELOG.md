@@ -1,3 +1,10 @@
+# v18.1.1 (2026-12-02)
+
+## OS Changes
+* containerd-2.3: create `/run/containerd` as 0711 to resolve race between user-namespaced pods and host containers ([#1159])
+
+[#1159]: https://github.com/bottlerocket-os/bottlerocket-core-kit/pull/1159
+
 # v18.1.0 (2026-11-13)
 
 ## OS Changes
