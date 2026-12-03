@@ -536,6 +536,10 @@ install -p -m 0644 %{S:1753} %{buildroot}%{_cross_tmpfilesdir}/release-managed.c
 %{_cross_unitdir}/generate-fips-hmac-path-uki.service
 %{_cross_unitdir}/generate-fips-hmac-path-vmlinuz.service
 %{_cross_unitdir}/fips-modprobe@.service
+%{_cross_unitdir}/service.d/00-fips-go.conf
+%{_cross_unitdir}/generate-fips-env.service
+%{_cross_unitdir}/create-fips-marker.service
+%{_cross_datadir}/bottlerocket/fips-go.env
 %dir %{_cross_templatedir}
 
 %files managed
@@ -576,10 +580,6 @@ install -p -m 0644 %{S:1753} %{buildroot}%{_cross_tmpfilesdir}/release-managed.c
 %{_cross_templatedir}/modules-load
 %{_cross_templatedir}/log4j-hotpatch-enabled
 %{_cross_templatedir}/selected-snapshotter
-%{_cross_unitdir}/service.d/00-fips-go.conf
-%{_cross_unitdir}/generate-fips-env.service
-%{_cross_unitdir}/create-fips-marker.service
-%{_cross_datadir}/bottlerocket/fips-go.env
 %{_cross_udevrulesdir}/61-mount-cdrom.rules
 
 %files fips
