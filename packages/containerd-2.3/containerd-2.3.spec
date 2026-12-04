@@ -2,9 +2,9 @@
 %global gorepo containerd
 %global goimport %{goproject}/%{gorepo}
 
-%global gover 2.3.7
+%global gover 2.3.8
 %global rpmver %{gover}
-%global gitrev 6f589cf13dc01a5b493911355427e05b2ff005d7
+%global gitrev 016b29729935b9c36a2c20a88ec3a648f8550e2f
 
 %global package_priority_epoch 0
 %global _dwz_low_mem_die_limit 0
