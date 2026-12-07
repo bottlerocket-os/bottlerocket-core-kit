@@ -130,6 +130,7 @@ dependencies = [
  "kubernetes-1_35",
  "kubernetes-1_36",
  "kubernetes-1_37",
+ "kubernetes-1_38",
  "libacl",
  "libaio",
  "libattr",
@@ -577,6 +578,13 @@ dependencies = [
 
 [[package]]
 name = "kubernetes-1_37"
+version = "0.1.0"
+dependencies = [
+ "glibc",
+]
+
+[[package]]
+name = "kubernetes-1_38"
 version = "0.1.0"
 dependencies = [
  "glibc",
