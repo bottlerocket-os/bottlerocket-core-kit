@@ -1,4 +1,5 @@
 [Unit]
 Description=Kubernetes and container runtime slice
 Documentation=man:systemd.special(7)
-Before=slices.target
+# Create the slice after settings render its drop-ins, so MemoryMin= applies.
+After=configured.target

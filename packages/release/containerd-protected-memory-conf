@@ -1,0 +1,6 @@
+[required-extensions]
+container-runtime = "v1"
+std = { version = "v1", helpers = ["protected_memory"] }
++++
+[Service]
+MemoryMin={{protected_memory settings.container-runtime.protected-memory}}
