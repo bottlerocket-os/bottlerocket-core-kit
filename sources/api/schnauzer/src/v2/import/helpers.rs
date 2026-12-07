@@ -74,6 +74,7 @@ fn all_helpers() -> HashMap<ExtensionName, HashMap<HelperName, Box<dyn HelperDef
             "join_map" => helper!(handlebars_helpers::join_map),
             "if_not_null" => Box::new(handlebars_helpers::IfNotNullHelper),
             "goarch" => helper!(handlebars_helpers::goarch),
+            "protected_memory" => helper!(handlebars_helpers::protected_memory),
             "negate_or_else" => helper!(handlebars_helpers::negate_or_else),
             "is_null" => helper!(handlebars_helpers::stdlib::reflective::IsNull),
             "is_bool" => helper!(handlebars_helpers::stdlib::reflective::IsBool),
