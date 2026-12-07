@@ -49,6 +49,7 @@ cidr.workspace = true
 [dev-dependencies]
 # Workaround to enable a feature during integration tests.
 schnauzer = { workspace = true, features = ["testfakes"] }
+serde_yaml.workspace = true
 test-case.workspace = true
 tempfile.workspace = true
 
