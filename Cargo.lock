@@ -107,6 +107,7 @@ dependencies = [
  "ecr-credential-provider-1_35",
  "ecr-credential-provider-1_36",
  "ecr-credential-provider-1_37",
+ "ecr-credential-provider-1_38",
  "ecs-agent",
  "ecs-gpu-init",
  "erofs-utils",
@@ -404,6 +405,13 @@ dependencies = [
 
 [[package]]
 name = "ecr-credential-provider-1_37"
+version = "0.1.0"
+dependencies = [
+ "glibc",
+]
+
+[[package]]
+name = "ecr-credential-provider-1_38"
 version = "0.1.0"
 dependencies = [
  "glibc",
