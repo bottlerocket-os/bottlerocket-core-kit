@@ -20,7 +20,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       # Install dependencies for twoliter and cargo-make.
-      - run: sudo apt -y install build-essential openssl libssl-dev pkg-config liblz4-tool
+      - run: sudo apt -y install build-essential openssl libssl-dev pkg-config lz4
         shell: bash
       # Install cargo-make.
       - run: cargo install cargo-make

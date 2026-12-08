@@ -13,7 +13,7 @@ The build system requires certain operating system packages to be installed.
 Ensure the following packages are installed:
 ##### Ubuntu
 ```shell
-apt install build-essential openssl libssl-dev pkg-config liblz4-tool cmake clang libclang-dev
+apt install build-essential openssl libssl-dev pkg-config lz4 cmake clang libclang-dev
 ```
 ##### Fedora
 ```shell
