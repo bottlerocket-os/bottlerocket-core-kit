@@ -16,7 +16,7 @@ URL: https://www.rust-lang.org/
 
 %prep
 %setup -T -c
-cp /usr/share/licenses/rust/* .
+cp /usr/share/licenses/rust/{COPYRIGHT,LICENSE-APACHE,LICENSE-MIT} .
 
 %build
 install -p -m0755 %{_libexecdir}/rust/lib/rustlib/%{__cargo_target}/lib/libstd-*.so .
