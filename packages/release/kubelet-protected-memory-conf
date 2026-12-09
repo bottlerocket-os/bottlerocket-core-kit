@@ -1,0 +1,6 @@
+[required-extensions]
+kubernetes = "v1"
+std = { version = "v1", helpers = ["protected_memory"] }
++++
+[Service]
+MemoryMin={{protected_memory settings.kubernetes.kubelet-protected-memory}}

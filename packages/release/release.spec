@@ -39,6 +39,9 @@ Source207: aws-credentials
 Source208: modules-load.template
 Source209: log4j-hotpatch-enabled
 Source210: selected-snapshotter-template
+Source211: kubelet-protected-memory-conf
+Source212: containerd-protected-memory-conf
+Source213: runtime-protected-memory-conf
 
 # Core targets, services, and slices.
 Source1001: multi-user.target
@@ -419,6 +422,9 @@ install -p -m 0644 %{S:207} %{buildroot}%{_cross_templatedir}/aws-credentials
 install -p -m 0644 %{S:208} %{buildroot}%{_cross_templatedir}/modules-load
 install -p -m 0644 %{S:209} %{buildroot}%{_cross_templatedir}/log4j-hotpatch-enabled
 install -p -m 0644 %{S:210} %{buildroot}%{_cross_templatedir}/selected-snapshotter
+install -p -m 0644 %{S:211} %{buildroot}%{_cross_templatedir}/kubelet-protected-memory-conf
+install -p -m 0644 %{S:212} %{buildroot}%{_cross_templatedir}/containerd-protected-memory-conf
+install -p -m 0644 %{S:213} %{buildroot}%{_cross_templatedir}/runtime-protected-memory-conf
 
 install -d %{buildroot}%{_cross_udevrulesdir}
 install -p -m 0644 %{S:1300} %{buildroot}%{_cross_udevrulesdir}/61-mount-cdrom.rules
@@ -576,6 +582,9 @@ install -p -m 0644 %{S:1753} %{buildroot}%{_cross_tmpfilesdir}/release-managed.c
 %{_cross_templatedir}/modules-load
 %{_cross_templatedir}/log4j-hotpatch-enabled
 %{_cross_templatedir}/selected-snapshotter
+%{_cross_templatedir}/kubelet-protected-memory-conf
+%{_cross_templatedir}/containerd-protected-memory-conf
+%{_cross_templatedir}/runtime-protected-memory-conf
 %{_cross_unitdir}/service.d/00-fips-go.conf
 %{_cross_unitdir}/generate-fips-env.service
 %{_cross_unitdir}/create-fips-marker.service

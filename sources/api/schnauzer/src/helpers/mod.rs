@@ -23,7 +23,9 @@ use std::net::{IpAddr, Ipv4Addr, Ipv6Addr};
 use std::str::FromStr;
 use url::Url;
 
+mod protected_memory;
 pub mod stdlib;
+pub use protected_memory::protected_memory;
 
 pub use stdlib::{
     any_enabled, base64_decode, default, goarch, join_array, join_map, negate_or_else, toml_encode,

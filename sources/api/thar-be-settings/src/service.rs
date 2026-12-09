@@ -58,7 +58,7 @@ where
         // Get the list of affected services for each setting
         let affected_services =
             get_affected_service_metadata(socket_path.as_ref(), settings_limit).await?;
-        if affected_services.is_empty() {
+        if affected_services.values().all(Vec::is_empty) {
             return Ok(Services::default());
         }
 
