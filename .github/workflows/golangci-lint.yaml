@@ -14,17 +14,18 @@ jobs:
     name: lint
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # 7.0.1
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # 7.1.0
         with:
-          go-version: 1.21
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262        
+          # host-ctr declares the newest Go of the linted modules
+          go-version-file: sources/host-ctr/go.mod
       - name: lint-host-ctr
-        uses: golangci/golangci-lint-action@d583c34f0599d37dbac4a198b9c83201be380893
+        uses: golangci/golangci-lint-action@ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a # 9.3.0
         with:
           version: latest
           working-directory: sources/host-ctr
       - name: lint-ecs-gpu-init
-        uses: golangci/golangci-lint-action@d583c34f0599d37dbac4a198b9c83201be380893
+        uses: golangci/golangci-lint-action@ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a # 9.3.0
         with:
           version: latest
           working-directory: sources/ecs-gpu-init
