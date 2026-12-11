@@ -3731,13 +3731,12 @@ name = "metricdog"
 version = "0.1.0"
 dependencies = [
  "argh",
- "aws-lc-rs",
+ "bottlerocket-crypto-provider",
  "bottlerocket-release",
  "generate-readme",
  "httptest",
  "log",
  "reqwest 0.12.28",
- "rustls",
  "serde",
  "serde_json",
  "simplelog",
