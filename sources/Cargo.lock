@@ -3750,7 +3750,7 @@ dependencies = [
 name = "migrator"
 version = "0.1.0"
 dependencies = [
- "aws-lc-rs",
+ "bottlerocket-crypto-provider",
  "bottlerocket-release",
  "bytes",
  "datastore",

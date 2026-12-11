@@ -10,6 +10,11 @@ use std::process::Output;
 #[derive(Debug, Snafu)]
 #[snafu(visibility(pub(crate)))]
 pub(crate) enum Error {
+    #[snafu(display("Failed to install crypto provider: {}", source))]
+    CryptoProvider {
+        source: bottlerocket_crypto_provider::Error,
+    },
+
     #[snafu(display("Data store path '{}' contains invalid UTF-8", path.display()))]
     DataStorePathNotUTF8 { path: PathBuf },
 
