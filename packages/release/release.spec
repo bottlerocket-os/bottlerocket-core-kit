@@ -97,12 +97,10 @@ Source1080: var-lib-kernel-devel-lower.mount.in
 Source1081: usr-src-kernels.mount.in
 Source1082: usr-share-licenses.mount.in
 Source1083: lib-modules.mount.in
-Source1084: usr-bin.mount.in
-Source1085: usr-libexec.mount.in
-Source1086: bottlerocket.mount.in
+Source1084: bottlerocket.mount.in
 # /opt/host-civ needs a build-time edit: its path has a literal hyphen, so the
 # unit file must be installed under the systemd-escaped name opt-host\x2dciv.mount.
-Source1087: opt-host-civ.mount.in
+Source1085: opt-host-civ.mount.in
 
 # Drop-in units to override defaults
 Source1100: systemd-tmpfiles-setup-service-debug.conf
@@ -338,7 +336,7 @@ install -p -m 0644 \
 # host-ctr's etc-host-containers mount: the literal hyphen in /opt/host-civ means
 # systemd refuses a unit named opt-host-civ.mount ("Where= doesn't match unit name").
 OPT_HOST_CIV_PATH=$(systemd-escape --path /opt/host-civ)
-install -p -m 0644 %{S:1087} %{buildroot}%{_cross_unitdir}/${OPT_HOST_CIV_PATH}.mount
+install -p -m 0644 %{S:1085} %{buildroot}%{_cross_unitdir}/${OPT_HOST_CIV_PATH}.mount
 
 install -d %{buildroot}%{_cross_unitdir}/systemd-tmpfiles-setup.service.d
 install -p -m 0644 %{S:1100} \
@@ -393,19 +391,9 @@ LIBDIRPATH=$(systemd-escape --path %{_cross_libdir})
 sed -e 's|PREFIX|%{_cross_prefix}|g' %{S:1083} > ${LIBDIRPATH}-modules.mount
 install -p -m 0644 ${LIBDIRPATH}-modules.mount %{buildroot}%{_cross_unitdir}
 
-# Mounting on usr/bin requires using the real path: %{_cross_bindir}
-BINDIRPATH=$(systemd-escape --path %{_cross_bindir})
-sed -e 's|PREFIX|%{_cross_prefix}|g' %{S:1084} > ${BINDIRPATH}.mount
-install -p -m 0644 ${BINDIRPATH}.mount %{buildroot}%{_cross_unitdir}
-
-# Mounting on usr/libexec requires using the real path: %{_cross_libexecdir}
-LIBEXECDIRPATH=$(systemd-escape --path %{_cross_libexecdir})
-sed -e 's|PREFIX|%{_cross_prefix}|g' %{S:1085} > ${LIBEXECDIRPATH}.mount
-install -p -m 0644 ${LIBEXECDIRPATH}.mount %{buildroot}%{_cross_unitdir}
-
 # Process bottlerocket mount template files with proper systemd naming
 BOTTLEROCKET_PATH=$(systemd-escape --path /.bottlerocket)
-install -p -m 0644 %{S:1086} %{buildroot}%{_cross_unitdir}/${BOTTLEROCKET_PATH}.mount
+install -p -m 0644 %{S:1084} %{buildroot}%{_cross_unitdir}/${BOTTLEROCKET_PATH}.mount
 
 install -d %{buildroot}%{_cross_templatedir}
 install -p -m 0644 %{S:200} %{buildroot}%{_cross_templatedir}/motd
@@ -515,8 +503,6 @@ install -p -m 0644 %{S:1753} %{buildroot}%{_cross_tmpfilesdir}/release-managed.c
 %dir %{_cross_unitdir}/tmp.mount.d
 %{_cross_unitdir}/tmp.mount.d/10-no-exec.conf
 %{_cross_unitdir}/configure-snapshotter.service
-%{_cross_unitdir}/*-bin.mount
-%{_cross_unitdir}/*-libexec.mount
 %{_cross_tmpfilesdir}/release-fips.conf
 %{_cross_libdir}/systemd/logind.conf.d/80-inhibit-maxdelay.conf
 %{_cross_libdir}/systemd/networkd.conf.d/80-release.conf
