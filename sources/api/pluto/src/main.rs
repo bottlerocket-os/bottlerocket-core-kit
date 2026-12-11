@@ -29,7 +29,6 @@ mod eks;
 use api::{settings_view_get, settings_view_set, SettingsViewDelta};
 use argh::FromArgs;
 use aws_sdk_eks::types::IpFamily;
-use aws_smithy_http_client::tls::rustls_provider::CryptoMode;
 use base64::Engine;
 use bottlerocket_modeled_types::{KubernetesClusterDnsIp, KubernetesHostnameOverrideSource};
 use imdsclient::ImdsClient;
@@ -57,12 +56,6 @@ const AWS_CONFIG_FILE: &str = "config.pluto";
 /// The environment variable that specifies the path to the AWS config file.
 const AWS_CONFIG_FILE_ENV_VAR: &str = "AWS_CONFIG_FILE";
 
-// Shared crypto provider for HyperClients
-#[cfg(not(feature = "fips"))]
-const PROVIDER: CryptoMode = CryptoMode::AwsLc;
-#[cfg(feature = "fips")]
-const PROVIDER: CryptoMode = CryptoMode::AwsLcFips;
-
 mod error {
     use crate::{api, ec2, eks};
     use snafu::Snafu;
@@ -76,6 +69,11 @@ mod error {
             source
         ))]
         AwsInfo { source: api::Error },
+
+        #[snafu(display("Failed to install crypto provider: {}", source))]
+        CryptoProvider {
+            source: bottlerocket_crypto_provider::Error,
+        },
 
         #[snafu(display("Missing AWS region"))]
         AwsRegion,
@@ -537,11 +535,11 @@ async fn run() -> Result<()> {
 
     log::info!("pluto started");
 
+    bottlerocket_crypto_provider::install_provider().context(error::CryptoProviderSnafu)?;
+
     let mut client = ImdsClient::new();
     let current_settings = api::get_aws_k8s_info().await.context(error::AwsInfoSnafu)?;
     let mut aws_k8s_info = SettingsViewDelta::from_api_response(current_settings);
-
-    let _ = rustls::crypto::aws_lc_rs::default_provider().install_default();
 
     let temp_dir = tempfile::tempdir().context(error::TempdirSnafu)?;
     let aws_config_file_path = temp_dir.path().join(AWS_CONFIG_FILE);
@@ -706,7 +704,7 @@ mod test {
     #[tokio::test]
     async fn test_hostname_override_source() {
         // pluto's main installs this before any IMDS call; reqwest has no fallback provider.
-        let _ = rustls::crypto::aws_lc_rs::default_provider().install_default();
+        let _ = bottlerocket_crypto_provider::install_provider();
         let server = Server::run();
         let base_uri = format!("http://{}", server.addr());
         println!("listen on {base_uri}");

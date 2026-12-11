@@ -4245,7 +4245,6 @@ version = "0.1.0"
 dependencies = [
  "argh",
  "aws-config",
- "aws-lc-rs",
  "aws-sdk-ec2",
  "aws-sdk-eks",
  "aws-smithy-http-client",
@@ -4253,6 +4252,7 @@ dependencies = [
  "aws-smithy-types",
  "aws-types",
  "base64 0.22.1",
+ "bottlerocket-crypto-provider",
  "bottlerocket-modeled-types",
  "bottlerocket-settings-models",
  "constants",
@@ -4260,7 +4260,6 @@ dependencies = [
  "httptest",
  "imdsclient",
  "log",
- "rustls",
  "serde",
  "serde_json",
  "simplelog",
