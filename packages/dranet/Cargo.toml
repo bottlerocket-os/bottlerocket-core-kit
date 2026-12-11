@@ -14,10 +14,11 @@ releases-url = "https://github.com/kubernetes-sigs/dranet/releases"
 # Upstream does not vendor its Go dependencies, so bundle them at fetch time.
 # The bundled archive is unpacked over the source tree in %prep as Source1.
 [[package.metadata.build-package.external-files]]
-url = "https://github.com/kubernetes-sigs/dranet/archive/v1.5.0/dranet-1.5.0.tar.gz"
-path = "dranet-1.5.0.tar.gz"
-sha512 = "b4fd3620c12cc5b4b72d169305147440bf73fe36a18190aa15867a457e1927c8561d6e1b384ddf8e801a4ec95aeb9e3b88918152086eb1ec2b981e5231d70b70"
+url = "https://github.com/kubernetes-sigs/dranet/archive/v1.6.0/dranet-1.6.0.tar.gz"
+path = "dranet-1.6.0.tar.gz"
+sha512 = "13c20eade8459e67867d0417368dde9ef282780fb7b154cb20925713b1cac6682a51befcfe770b2009cd07907bc51d71ea2e7f02ab9b0f85379af3be4a9319e7"
 bundle-modules = [ "go" ]
+force-upstream = true
 
 [build-dependencies]
 glibc = { path = "../glibc" }
