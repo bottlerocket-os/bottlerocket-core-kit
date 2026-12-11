@@ -51,10 +51,14 @@ use std::path::{Path, PathBuf};
 mod block_device;
 mod directory;
 mod fscrypt;
+mod image_source;
 mod key;
 mod measure;
 mod mount_point;
+mod settings_measure;
 mod system;
+mod user_data_measure;
+mod zeroized_json;
 
 type Result<T> = std::result::Result<T, Whatever>;
 

@@ -1,0 +1,25 @@
+# Settings with registry-qualified, registry-less, and missing container image sources.
+[settings.aws]
+region = "us-west-2"
+
+[settings.host-containers.admin]
+enabled = true
+source = "328549459982.dkr.ecr.us-west-2.amazonaws.com/bottlerocket-admin:v0.21.6"
+
+[settings.host-containers.control]
+enabled = false
+source = "public.ecr.aws/bottlerocket/bottlerocket-control:v0.21.6"
+
+[settings.host-containers.plain]
+enabled = true
+source = "nginx:latest"
+
+[settings.host-containers.nosource]
+enabled = true
+
+[settings.bootstrap-containers.agent]
+mode = "always"
+source = "111122223333.dkr.ecr.us-west-2.amazonaws.com/agent@sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+
+[settings]
+motd = "328549459982.dkr.ecr.us-west-2.amazonaws.com/not-a-source"
