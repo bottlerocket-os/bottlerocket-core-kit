@@ -4,7 +4,7 @@ project-vendor = "Bottlerocket"
 
 [sdk]
 name = "bottlerocket-sdk"
-version = "0.83.0"
+version = "0.84.0"
 vendor = "bottlerocket"
-source = "public.ecr.aws/bottlerocket/bottlerocket-sdk:v0.83.0"
-digest = "DENc5RV1L1wweo7i+VvDzj7Z6UvbMLHbFZpqyBbELUY="
+source = "public.ecr.aws/bottlerocket/bottlerocket-sdk:v0.84.0"
+digest = "mFq89dWYubRpr5NW121skRzKVqikUXOEjdd2I3aPTyk="
