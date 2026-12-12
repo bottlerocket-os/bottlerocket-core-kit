@@ -111,6 +111,7 @@ pub(crate) async fn collect_logs<P: AsRef<Path>>(log_requests: &[&str], outdir: 
 
 /// Runs the program's logic, main wraps this.
 async fn run(outfile: &Path) -> Result<()> {
+    bottlerocket_crypto_provider::install_provider().context(error::CryptoProviderSnafu)?;
     run_inner(
         outfile,
         log_requests()?

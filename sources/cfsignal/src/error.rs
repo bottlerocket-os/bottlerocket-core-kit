@@ -9,6 +9,11 @@ pub type Result<T> = std::result::Result<T, Error>;
 #[derive(Debug, Snafu)]
 #[snafu(visibility(pub(super)))]
 pub enum Error {
+    #[snafu(display("Failed to install crypto provider: {}", source))]
+    CryptoProvider {
+        source: bottlerocket_crypto_provider::Error,
+    },
+
     #[snafu(display("Command '{}' with args '{:?}' failed: {}", command, args, source))]
     Command {
         command: String,

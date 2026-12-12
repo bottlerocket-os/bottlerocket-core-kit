@@ -1071,7 +1071,7 @@ async fn run() -> Result<()> {
     .context(error::LoggerSnafu)?;
 
     #[cfg(feature = "tls")]
-    let _ = rustls::crypto::aws_lc_rs::default_provider().install_default();
+    bottlerocket_crypto_provider::install_provider().context(error::CryptoProviderSnafu)?;
 
     match subcommand {
         Subcommand::Raw(raw) => {
@@ -1333,6 +1333,12 @@ mod error {
     pub(crate) enum Error {
         #[snafu(display("Failed to apply settings: {}", source))]
         Apply { source: apply::Error },
+
+        #[cfg(feature = "tls")]
+        #[snafu(display("Failed to install crypto provider: {}", source))]
+        CryptoProvider {
+            source: bottlerocket_crypto_provider::Error,
+        },
 
         #[snafu(display("Failed to exec: {}", source))]
         Exec { source: exec::Error },
