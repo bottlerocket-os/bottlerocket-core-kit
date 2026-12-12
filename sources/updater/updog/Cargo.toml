@@ -8,9 +8,6 @@ publish = false
 # Don't rebuild crate just because of changes to README.
 exclude = ["README.md"]
 
-[features]
-fips = ["tough/fips", "aws-lc-rs/fips"]
-
 [dependencies]
 async-trait.workspace = true
 argh.workspace = true

@@ -7,9 +7,6 @@ publish = false
 # Don't rebuild crate just because of changes to README.
 exclude = ["README.md"]
 
-[features]
-fips = ["aws-lc-rs/fips", "aws-smithy-http-client/rustls-aws-lc-fips", "rustls/fips"]
-
 [dependencies]
 aws-config.workspace = true
 aws-lc-rs = { workspace = true, features = ["bindgen"] }
