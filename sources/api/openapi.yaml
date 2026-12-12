@@ -122,9 +122,27 @@ components:
           type: object
           properties:
             time-servers:
-              type: array
-              items:
-                type: string
+              oneOf:
+                - type: array
+                  items:
+                    type: string
+                - type: array
+                  items:
+                    type: object
+                    required:
+                      - address
+                    properties:
+                      address:
+                        type: string
+                      class:
+                        type: string
+                        enum:
+                          - server
+                          - pool
+                      options:
+                        type: array
+                        items:
+                          type: string
             options:
               type: array
               items:
