@@ -2,7 +2,7 @@
 %global gorepo aws-iam-authenticator
 %global goimport %{goproject}/%{gorepo}
 
-%global gover 0.7.20
+%global gover 0.7.24
 %global rpmver %{gover}
 
 %global _dwz_low_mem_die_limit 0
@@ -33,6 +33,8 @@ Requires: %{_cross_os}aws-signing-helper
 %setup -T -D -n %{gorepo}-%{version} -b 1
 
 %build
+export GO_MAJOR="1.27"
+
 %set_cross_go_flags
 
 export GOTOOLCHAIN=local
