@@ -2,8 +2,8 @@
 %global gorepo cloud-provider-aws
 %global goimport %{goproject}/%{gorepo}
 
-%global gover 1.35.2
-%global rpmver 1.35.2
+%global gover 1.35.3
+%global rpmver 1.35.3
 
 %global _dwz_low_mem_die_limit 0
 
