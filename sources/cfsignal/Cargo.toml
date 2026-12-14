@@ -7,9 +7,6 @@ publish = false
 # Don't rebuild crate just because of changes to README.
 exclude = ["README.md"]
 
-[features]
-fips = []
-
 [dependencies]
 aws-config.workspace = true
 aws-sdk-cloudformation.workspace = true

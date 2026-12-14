@@ -8,9 +8,6 @@ publish = false
 # Don't rebuild crate just because of changes to README.
 exclude = ["README.md"]
 
-[features]
-fips = []
-
 [dependencies]
 bottlerocket-crypto-provider.workspace = true
 flate2 = { workspace = true, features = ["default"] }
