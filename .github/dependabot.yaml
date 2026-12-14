@@ -1,6 +1,11 @@
 version: 2
 updates:
 
+  # Commit messages must pass commitlint (see .commitlint.config.mjs), which
+  # requires a `scope: description` header. Each entry sets `prefix` to the
+  # area being updated; Dependabot adds the ": " separator itself. Don't set
+  # `include: scope`, as that produces `prefix(deps):`, which fails the lint.
+
   # Maintain dependencies for GitHub Actions
   - package-ecosystem: "github-actions"
     directory: "/"
@@ -8,21 +13,37 @@ updates:
       interval: "weekly"
     labels:
       - "area/dependencies"
+    commit-message:
+      prefix: "github"
 
   # We maintain updates for most dependencies. This disables updates other than
   # security ones.
   - package-ecosystem: "cargo"
-    directory: "/"
+    directory: "/sources"
     schedule:
       interval: "daily"
     labels:
       - "area/dependencies"
     open-pull-requests-limit: 0
+    commit-message:
+      prefix: "sources"
 
   - package-ecosystem: "gomod"
-    directory: "/"
+    directory: "/sources/host-ctr"
     schedule:
       interval: "daily"
     labels:
       - "area/dependencies"
     open-pull-requests-limit: 0
+    commit-message:
+      prefix: "host-ctr"
+
+  - package-ecosystem: "gomod"
+    directory: "/sources/ecs-gpu-init"
+    schedule:
+      interval: "daily"
+    labels:
+      - "area/dependencies"
+    open-pull-requests-limit: 0
+    commit-message:
+      prefix: "ecs-gpu-init"
