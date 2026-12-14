@@ -18,6 +18,7 @@ url = "https://github.com/kubernetes-sigs/dranet/archive/v1.5.0/dranet-1.5.0.tar
 path = "dranet-1.5.0.tar.gz"
 sha512 = "b4fd3620c12cc5b4b72d169305147440bf73fe36a18190aa15867a457e1927c8561d6e1b384ddf8e801a4ec95aeb9e3b88918152086eb1ec2b981e5231d70b70"
 bundle-modules = [ "go" ]
+bundle-patches = [ "0001-replace-github.com-google-cel-go-with-github.com-cel.patch" ]
 
 [build-dependencies]
 glibc = { path = "../glibc" }

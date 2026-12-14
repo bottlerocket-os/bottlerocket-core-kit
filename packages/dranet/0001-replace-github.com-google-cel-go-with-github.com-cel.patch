@@ -1,0 +1,50 @@
+From c2c06d6931494f9d06e90b2e587b98bccfaef4da Mon Sep 17 00:00:00 2001
+From: "Patrick J.P. Culp" <jpculp@amazon.com>
+Date: Thu, 10 Dec 2026 02:14:56 +0000
+Subject: [PATCH] replace github.com/google/cel-go with
+ github.com/cel-expr/cel-go
+
+The v0.31.0 tag was removed from github.com/google/cel-go when the
+project moved to cel.dev/cel-go, so it can only be fetched through a
+module proxy. github.com/cel-expr/cel-go still has the same commit
+tagged v0.31.0.
+---
+ go.mod | 2 ++
+ go.sum | 4 ++--
+ 2 files changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/go.mod b/go.mod
+index 157d2c4..58ee0ea 100644
+--- a/go.mod
++++ b/go.mod
+@@ -146,3 +146,5 @@ require (
+ 	sigs.k8s.io/yaml v1.6.0 // indirect
+ 	tags.cncf.io/container-device-interface/specs-go v1.1.0 // indirect
+ )
++
++replace github.com/google/cel-go => github.com/cel-expr/cel-go v0.31.0
+diff --git a/go.sum b/go.sum
+index f520045..87dec77 100644
+--- a/go.sum
++++ b/go.sum
+@@ -54,6 +54,8 @@ github.com/blang/semver/v4 v4.0.0 h1:1PFHFE6yCCTv8C1TeyNNarDzntLi7wMI5i/pzqYIsAM
+ github.com/blang/semver/v4 v4.0.0/go.mod h1:IbckMUScFkM3pff0VJDNKRiT6TG/YpiHIM2yvyW5YoQ=
+ github.com/brianvoe/gofakeit/v7 v7.12.1 h1:df1tiI4SL1dR5Ix4D/r6a3a+nXBJ/OBGU5jEKRBmmqg=
+ github.com/brianvoe/gofakeit/v7 v7.12.1/go.mod h1:QXuPeBw164PJCzCUZVmgpgHJ3Llj49jSLVkKPMtxtxA=
++github.com/cel-expr/cel-go v0.31.0 h1:lcCZcHBRoMqGmgL0JZgSN6tmnmPinTK84ieBH1LJlio=
++github.com/cel-expr/cel-go v0.31.0/go.mod h1:X0bD6iVNR8pkROSOoHVdgTkzmRcosof7WQqCD6wcMc8=
+ github.com/cespare/xxhash/v2 v2.3.0 h1:UL815xU9SqsFlibzuggzjXhog7bL6oX9BbNZnL2UFvs=
+ github.com/cespare/xxhash/v2 v2.3.0/go.mod h1:VGX0DQ3Q6kWi7AoAeZDth3/j3BFtOZR5XLFGgcrjCOs=
+ github.com/cilium/ebpf v0.22.0 h1:v2ktp0roffpMOj2MMf3idtCQZOsAoC4BJbAJN+ke2bY=
+@@ -127,8 +129,6 @@ github.com/go-quicktest/qt v1.101.1-0.20240301121107-c6c8733fa1e6 h1:teYtXy9B7y5
+ github.com/go-quicktest/qt v1.101.1-0.20240301121107-c6c8733fa1e6/go.mod h1:p4lGIVX+8Wa6ZPNDvqcxq36XpUDLh42FLetFU7odllI=
+ github.com/golang/protobuf v1.5.4 h1:i7eJL8qZTpSEXOPTxNKhASYpMn+8e5Q6AdndVa1dWek=
+ github.com/golang/protobuf v1.5.4/go.mod h1:lnTiLA8Wa4RWRcIUkrtSVa5nRhsEGBg48fD6rSs7xps=
+-github.com/google/cel-go v0.31.0 h1:H0bhpFTqOvmHrBGrWKp7ZlhBm5Hh8PYUEXnwxT1LL7A=
+-github.com/google/cel-go v0.31.0/go.mod h1:X0bD6iVNR8pkROSOoHVdgTkzmRcosof7WQqCD6wcMc8=
+ github.com/google/gnostic-models v0.7.0 h1:qwTtogB15McXDaNqTZdzPJRHvaVJlAl+HVQnLmJEJxo=
+ github.com/google/gnostic-models v0.7.0/go.mod h1:whL5G0m6dmc5cPxKc5bdKdEN3UjI7OUGxBlw57miDrQ=
+ github.com/google/go-cmp v0.7.0 h1:wk8382ETsv4JYUZwIsn6YpYiWiBsYLSJiTsyBybVuN8=
+-- 
+2.50.1
+

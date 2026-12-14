@@ -20,6 +20,9 @@ Source3: dranet-exec-start-conf
 Source4: dranet-disabled-marker
 Source1000: clarify.toml
 
+# Fetch cel-go v0.31.0 from its new home, since its tag was removed upstream.
+Patch0001: 0001-replace-github.com-google-cel-go-with-github.com-cel.patch
+
 BuildRequires: git
 BuildRequires: %{_cross_os}glibc-devel
 
