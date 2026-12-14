@@ -12,8 +12,8 @@ path = "../packages.rs"
 releases-url = "https://github.com/aws/rolesanywhere-credential-helper/releases"
 
 [[package.metadata.build-package.external-files]]
-url = "https://github.com/aws/rolesanywhere-credential-helper/archive/v1.8.5/rolesanywhere-credential-helper-v1.8.5.tar.gz"
-sha512 = "b0b66a1548c7380e795a97608e71a0e8df696042caff742e3c05193e07bc4616706f0d513d6e461f08bed45961fbeebb01df9f46a74a62800392eeb10d0bd82b"
+url = "https://github.com/aws/rolesanywhere-credential-helper/archive/v1.8.7/rolesanywhere-credential-helper-v1.8.7.tar.gz"
+sha512 = "cee354c91af1c0ed96be05b348dfc51dbf058d88f7bcb5340151132b3d948144c762c31cc55ad8ae1f9baf21d5d807c5efef14044a50d125bfcfcd0a0963f78a"
 bundle-modules = [ "go" ]
 
 [build-dependencies]
