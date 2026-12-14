@@ -527,6 +527,8 @@ async fn main_inner() -> Result<()> {
     // SimpleLogger will send errors to stderr and anything less to stdout.
     SimpleLogger::init(arguments.log_level, LogConfig::default()).context(error::LoggerSnafu)?;
 
+    bottlerocket_crypto_provider::install_provider().context(error::CryptoProviderSnafu)?;
+
     let command =
         serde_plain::from_str::<Command>(&arguments.subcommand).unwrap_or_else(|_| usage());
 
@@ -534,7 +536,7 @@ async fn main_inner() -> Result<()> {
     set_https_proxy_environment_variables(config.https_proxy.as_ref(), config.no_proxy.as_ref());
     let current_release = BottlerocketRelease::new().context(error::ReleaseVersionSnafu)?;
     let variant = arguments.variant.unwrap_or(current_release.variant_id);
-    let transport = HttpQueryTransport::new();
+    let transport = HttpQueryTransport::new().context(error::CryptoProviderSnafu)?;
     // get a shared pointer to the transport's query_params so we can add metrics information to
     // the transport's HTTP calls.
     let mut query_params = transport.query_params();

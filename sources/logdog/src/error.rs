@@ -11,6 +11,11 @@ use snafu::{Backtrace, Snafu};
 #[snafu(visibility(pub(crate)))]
 #[allow(clippy::enum_variant_names)]
 pub(crate) enum Error {
+    #[snafu(display("Failed to install crypto provider: {}", source))]
+    CryptoProvider {
+        source: bottlerocket_crypto_provider::Error,
+    },
+
     #[snafu(display("Error calling apiclient: {}", source))]
     ApiCommandFailure {
         #[snafu(source(from(std::io::Error, Box::new)))]

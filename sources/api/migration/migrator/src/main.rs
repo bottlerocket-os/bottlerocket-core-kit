@@ -68,6 +68,15 @@ async fn main() {
         process::exit(1);
     }
 
+    // Install the CryptoProvider like the other programs (FIPS if the kernel FIPS flag is set).
+    // migrator makes no TLS connections itself.
+    if let Err(e) =
+        bottlerocket_crypto_provider::install_provider().context(error::CryptoProviderSnafu)
+    {
+        eprintln!("{e}");
+        process::exit(1);
+    }
+
     if let Err(e) = run(&args).await {
         eprintln!("{e}");
         process::exit(1);

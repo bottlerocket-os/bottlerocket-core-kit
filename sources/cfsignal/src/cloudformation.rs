@@ -16,21 +16,26 @@ pub async fn signal_resource(
     status: String,
 ) -> Result<()> {
     info!("Connecting to IMDS");
-    let _ = rustls::crypto::aws_lc_rs::default_provider().install_default();
+    bottlerocket_crypto_provider::install_provider().context(error::CryptoProviderSnafu)?;
     let mut client = ImdsClient::new();
     let instance_id = get_instance_id(&mut client).await?;
     let region = get_region(&mut client).await?;
 
     info!("Region: {region:?} - InstanceID: {instance_id:?} - Signal: {status:?}");
-    let config = aws_config::defaults(BehaviorVersion::v2026_01_12())
-        .region(Region::new(region.to_owned()))
-        .load()
-        .await;
+    let crypto_mode = CryptoMode::Custom(
+        bottlerocket_crypto_provider::provider().context(error::CryptoProviderSnafu)?,
+    );
 
-    #[cfg(feature = "fips")]
-    let crypto_mode = CryptoMode::AwsLcFips;
-    #[cfg(not(feature = "fips"))]
-    let crypto_mode = CryptoMode::AwsLc;
+    // Credentials requests use the proxy from the environment, like the SDK default.
+    let credentials_crypto_mode = crypto_mode.clone();
+    let credentials_http_client =
+        HttpClientBuilder::new().build_with_connector_fn(move |settings, _runtime_components| {
+            let mut connector = Connector::builder()
+                .proxy_config(ProxyConfig::from_env())
+                .tls_provider(tls::Provider::Rustls(credentials_crypto_mode.clone()));
+            connector.set_connector_settings(settings.cloned());
+            connector.build()
+        });
 
     let https_proxy: Option<String> = match env::var_os("HTTPS_PROXY") {
         Some(https_proxy) => https_proxy.to_str().map(|h| h.to_string()),
@@ -62,6 +67,12 @@ pub async fn signal_resource(
             .tls_provider(tls::Provider::Rustls(crypto_mode))
             .build_https()
     };
+
+    let config = aws_config::defaults(BehaviorVersion::v2026_01_12())
+        .http_client(credentials_http_client)
+        .region(Region::new(region.to_owned()))
+        .load()
+        .await;
 
     let cloudformation_config = aws_sdk_cloudformation::config::Builder::from(&config)
         .http_client(http_client)

@@ -9,7 +9,7 @@ use std::pin::Pin;
 use std::sync::{Arc, RwLock};
 use tokio_util::compat::FuturesAsyncReadCompatExt;
 use tokio_util::io::SyncIoBridge;
-use tough::{HttpTransport, Transport, TransportError};
+use tough::{HttpTransport, HttpTransportBuilder, Transport, TransportError};
 use url::Url;
 
 /// A shared pointer to a list of query params that the transport will add to HTTP calls.
@@ -62,11 +62,16 @@ impl QueryParams {
 }
 
 impl HttpQueryTransport {
-    pub fn new() -> Self {
-        Self {
-            inner: HttpTransport::default(),
+    /// Create a transport whose TLS connections use the Bottlerocket `CryptoProvider` (FIPS-aware).
+    pub fn new() -> Result<Self, bottlerocket_crypto_provider::Error> {
+        let provider = bottlerocket_crypto_provider::provider()?;
+        let inner = HttpTransportBuilder::new()
+            .crypto_provider(provider)
+            .build();
+        Ok(Self {
+            inner,
             parameters: QueryParams::default(),
-        }
+        })
     }
 
     /// Obtain a shared pointer to the query params for this transport.
