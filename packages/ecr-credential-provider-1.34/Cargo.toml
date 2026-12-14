@@ -15,9 +15,9 @@ package-name = "ecr-credential-provider-1.34"
 releases-url = "https://github.com/kubernetes/cloud-provider-aws/releases"
 
 [[package.metadata.build-package.external-files]]
-url = "https://github.com/kubernetes/cloud-provider-aws/archive/v1.34.3.tar.gz"
-path = "cloud-provider-aws-1.34.3.tar.gz"
-sha512 = "1372eb15e2593f21534b1cd21187b26e1af065b06c594fc6ede98492d9ceacdc4300c03765c2ce21987930f7eb47e1c16e7959599993ab7caa4b9aab8a62b92a"
+url = "https://github.com/kubernetes/cloud-provider-aws/archive/v1.34.4.tar.gz"
+path = "cloud-provider-aws-1.34.4.tar.gz"
+sha512 = "116905c76f60434c49492e26650365d2781774e5d9af7de9201be849823bc6fe83cceb9182330cf18663f913100ff62b03aed0073de906f138a0073ae8bfffa6"
 bundle-modules = [ "go" ]
 
 [build-dependencies]
