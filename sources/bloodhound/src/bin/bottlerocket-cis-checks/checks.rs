@@ -287,13 +287,23 @@ pub struct BR02010101Checker {}
 
 impl Checker for BR02010101Checker {
     fn execute(&self, sac: &dyn SystemAccess) -> CheckerResult {
-        let result = check_file_contains!(
+        // A time server can be a pool line or a server line.
+        let mut result = check_file_contains!(
             sac,
             CHRONY_CONF_FILE,
             &["pool"],
             "unable to verify time-servers setting",
             "no ntp servers are configured"
         );
+        if result.status == CheckStatus::FAIL {
+            result = check_file_contains!(
+                sac,
+                CHRONY_CONF_FILE,
+                &["server"],
+                "unable to verify time-servers setting",
+                "no ntp servers are configured"
+            );
+        }
 
         // Check if we need to continue
         if result.status == CheckStatus::FAIL {
@@ -1261,11 +1271,32 @@ mod tests {
     }
 
     #[test]
-    pub fn test_br02010101checker_fail_no_pool() {
+    pub fn test_br02010101checker_pass_server_only() {
         let mut sac = UnitTestSystemAccess::default();
         sac.register_file(
             CHRONY_CONF_FILE,
-            "server time.nist.gov\ndriftfile /var/lib/chrony/drift",
+            "server 169.254.169.123 iburst\ndriftfile /var/lib/chrony/drift",
+        );
+        sac.register_command(
+            SYSTEMCTL_CMD,
+            &["show", "--property", "ActiveState", "chronyd"],
+            Output {
+                status: ExitStatus::default(),
+                stdout: "ActiveState=active".into(),
+                stderr: vec![],
+            },
+        );
+        let checker = BR02010101Checker {};
+        let result = checker.execute(&sac);
+        assert_eq!(result.status, CheckStatus::PASS);
+    }
+
+    #[test]
+    pub fn test_br02010101checker_fail_no_servers() {
+        let mut sac = UnitTestSystemAccess::default();
+        sac.register_file(
+            CHRONY_CONF_FILE,
+            "driftfile /var/lib/chrony/drift\nmakestep 1.0 3",
         );
         let checker = BR02010101Checker {};
         let result = checker.execute(&sac);

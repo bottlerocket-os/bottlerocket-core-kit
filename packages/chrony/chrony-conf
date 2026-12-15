@@ -1,8 +1,14 @@
 [required-extensions]
 ntp = "v1"
+std = { version = "v1", helpers = ["default", "is_string"] }
 +++
+{{#*inline "shared-options"}}{{#if @root.settings.ntp.options}}{{#each @root.settings.ntp.options}} {{{this}}}{{/each}}{{/if}}{{/inline~}}
 {{#each settings.ntp.time-servers}}
-pool {{this}}{{#each ../settings.ntp.options}} {{this}}{{/each}}
+{{#if (is_string this)}}
+pool {{{this}}}{{> shared-options}}
+{{else}}
+{{default "server" this.class}} {{{this.address}}}{{> shared-options}}{{#if this.options}}{{#each this.options}} {{{this}}}{{/each}}{{/if}}
+{{/if}}
 {{/each}}
 driftfile /var/lib/chrony/drift
 makestep 1.0 3
