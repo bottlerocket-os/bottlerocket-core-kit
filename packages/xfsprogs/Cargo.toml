@@ -12,12 +12,12 @@ path = "../packages.rs"
 releases-url = "https://mirrors.edge.kernel.org/pub/linux/utils/fs/xfs/xfsprogs/"
 
 [[package.metadata.build-package.external-files]]
-url = "http://kernel.org/pub/linux/utils/fs/xfs/xfsprogs/xfsprogs-7.2.1.tar.xz"
-sha512 = "c8d0779b50cb06df17ef24be48e878649fd5aa5e789806cc965655e93d695fe5751d0e606f288accea6f7c673bf8647b8e8f8e12f420d50cbdede84de79634fc"
+url = "http://kernel.org/pub/linux/utils/fs/xfs/xfsprogs/xfsprogs-7.3.0.tar.xz"
+sha512 = "870bd21240d4b8d28dca57293061e6544c4261c0253b7cda66e56f55e052f08442574e0805abc49f3dc6b9a149d29e526bab0d7e1473e56ba5d47ed714a868f2"
 
 [[package.metadata.build-package.external-files]]
-url = "http://kernel.org/pub/linux/utils/fs/xfs/xfsprogs/xfsprogs-7.2.1.tar.sign"
-sha512 = "28211d3b322d8f1737bf762de5142c5fc9f1a34772207db8946def44066a538c7f41d2642fdd8b2279e2fd709479f718c02d09e9dcf526ba0a18dfd75bf324c9"
+url = "http://kernel.org/pub/linux/utils/fs/xfs/xfsprogs/xfsprogs-7.3.0.tar.sign"
+sha512 = "09b6c9214808e78a3dc8609d25e3b3b8312f2ba91caf54cb57249399fe0efb85a3be6ba3b8d8fd920721cca0cf05fd8be32df1cd527768508c8b3ed549471c24"
 
 [build-dependencies]
 glibc = { path = "../glibc" }
