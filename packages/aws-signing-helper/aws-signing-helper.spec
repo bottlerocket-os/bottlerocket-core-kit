@@ -2,7 +2,7 @@
 %global gorepo rolesanywhere-credential-helper
 %global goimport %{goproject}/%{gorepo}
 
-%global gover 1.8.5
+%global gover 1.8.7
 %global rpmver %{gover}
 
 %global _dwz_low_mem_die_limit 0
@@ -34,6 +34,7 @@ Requires: %{_cross_os}package-file(/bin/sh)
 %setup -T -D -n %{gorepo}-%{gover} -b 1 -q
 
 %build
+export GO_MAJOR="1.27"
 %set_cross_go_flags
 
 go build -ldflags "-X '%{goimport}/cmd.Version=%{gover}' ${GOLDFLAGS}" -o aws-signing-helper main.go

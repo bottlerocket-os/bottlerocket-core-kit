@@ -12,8 +12,8 @@ path = "../packages.rs"
 releases-url = "https://github.com/kubernetes-sigs/aws-iam-authenticator/releases"
 
 [[package.metadata.build-package.external-files]]
-url = "https://github.com/kubernetes-sigs/aws-iam-authenticator/archive/v0.7.24/aws-iam-authenticator-0.7.24.tar.gz"
-sha512 = "0edfb78e5538025204eeb03be208a3f6ac39f534c16dd923c2e91c8aec0bb400ff1685fbde4b60113d4fa568c74f3bd5181e6b1af1f7536cc958cf6ccde1c0c4"
+url = "https://github.com/kubernetes-sigs/aws-iam-authenticator/archive/v0.7.25/aws-iam-authenticator-0.7.25.tar.gz"
+sha512 = "6db978bdb35abd3694741136150f7b71b4d1600a114f05eb0d1f34c9cfcf241f0e84274cea449b469375f2c1a634647a3a75dcdee9e5d9171302c4aab60527f1"
 bundle-modules = [ "go" ]
 
 [build-dependencies]
