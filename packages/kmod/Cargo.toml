@@ -12,12 +12,12 @@ path = "../packages.rs"
 releases-url = "https://www.kernel.org/pub/linux/utils/kernel/kmod"
 
 [[package.metadata.build-package.external-files]]
-url = "https://www.kernel.org/pub/linux/utils/kernel/kmod/kmod-34.2.tar.xz"
-sha512 = "0e095c45ad61a6c61ce1ad61b9aa10cf5040e688b749f9a933b0e7d12de493c58027a5068b459cbbce05576fc564a22b83a3dbef1e6511b2a3e27034c88afd33"
+url = "https://www.kernel.org/pub/linux/utils/kernel/kmod/kmod-34.4.tar.xz"
+sha512 = "1ae7293482f2a2930e87480111a4f8dce54635c3ce1cab656eacd68d9e2d196d118cf34af267b7a290097633424a745e0c5fb88759887be4bf99136d3203eb46"
 
 [[package.metadata.build-package.external-files]]
-url = "https://www.kernel.org/pub/linux/utils/kernel/kmod/kmod-34.2.tar.sign"
-sha512 = "96120097a4e32dd578a9e39b33b78248b4b9e0b56fe5eae8da471942a77ea7e1bf0174b72c550fdcfece3f5f6423436dfc9ca0c9b63acc27abb6c026b616fcc8"
+url = "https://www.kernel.org/pub/linux/utils/kernel/kmod/kmod-34.4.tar.sign"
+sha512 = "937acb23708e5b55f341a57b7fe34b0483c71cccb5b3e727c5b7f917e94af44912040eeac420c882f882bb310c15d4a52ff8459fab52492b36d8989985e1487c"
 
 [build-dependencies]
 glibc = { path = "../glibc" }
