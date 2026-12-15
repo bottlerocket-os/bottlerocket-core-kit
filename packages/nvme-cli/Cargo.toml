@@ -12,10 +12,9 @@ path = "../packages.rs"
 releases-url = "https://github.com/linux-nvme/nvme-cli/releases"
 
 [[package.metadata.build-package.external-files]]
-url = "https://github.com/linux-nvme/nvme-cli/archive/v2.16/nvme-cli-2.16.tar.gz"
-sha512 = "507018ff41832574bef5b88ea6a17336b9792c54f8e5c619d041bce23124e1d6d5e5e824407f46d4f1b4d6899125885eb14289f3399e61c7e7a59a603f1635e2"
+url = "https://github.com/linux-nvme/nvme-cli/archive/v3.3/nvme-cli-3.3.tar.gz"
+sha512 = "90d1ab14f5005c7e6921539001b786f01f215dad63aaf9d3ce1e604b7058331f7ffcb054938584a0c9094531362f7691b9576c72a31325b29d02ae03c5001b54"
 
 [build-dependencies]
 glibc = { path = "../glibc" }
 libjson-c = { path = "../libjson-c" }
-libnvme = { path = "../libnvme" }
