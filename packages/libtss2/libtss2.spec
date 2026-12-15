@@ -1,12 +1,12 @@
 Name: %{_cross_os}libtss2
-Version: 4.2.0
+Version: 4.2.3
 Release: 1%{?dist}
 Summary: Libraries for the TPM 2.0 software stack
 License: BSD-2-Clause
 URL: https://github.com/tpm2-software/tpm2-tss
 Source0: %{url}/releases/download/%{version}/tpm2-tss-%{version}.tar.gz
 Source1: %{url}/releases/download/%{version}/tpm2-tss-%{version}.tar.gz.asc
-Source2: gpgkey-D533275B0123D0A679F51FF48F4F9A45D7FFEE74.asc
+Source2: gpgkey-7A8F470DA9C8B2CACED1DBAAF1B152D9441A2563.asc
 
 Source10: tss-sysusers.conf
 

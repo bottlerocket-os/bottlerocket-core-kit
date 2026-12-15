@@ -13,12 +13,12 @@ package-name = "libtss2"
 releases-url = "https://github.com/tpm2-software/tpm2-tss/releases"
 
 [[package.metadata.build-package.external-files]]
-url = "https://github.com/tpm2-software/tpm2-tss/releases/download/4.2.0/tpm2-tss-4.2.0.tar.gz"
-sha512 = "d122cacd07f3fa229b4f9d988eb8cd4cf8e8021cf3cb32724c13cafa2a94091f1a0fe2bf3df327709e257c6a006277388923939525f33d84782efce7e5dc61c8"
+url = "https://github.com/tpm2-software/tpm2-tss/releases/download/4.2.3/tpm2-tss-4.2.3.tar.gz"
+sha512 = "efd2927e0f7e8909d5b5e5dc59e159c88e48c630cdc443cc52cbed62ce48290a77c0d1478bc1c4146d6342c4abcacce3f66dae90b321a7505c63db2b84ef8444"
 
 [[package.metadata.build-package.external-files]]
-url = "https://github.com/tpm2-software/tpm2-tss/releases/download/4.2.0/tpm2-tss-4.2.0.tar.gz.asc"
-sha512 = "76edf7553b9b5b9c3e3aaebb5f3475a36b55d7bbe7d9a85ab57f1d4478141f6888fa3ec7929f055ad8a0f8d5d3038852eb65b3059e3b71299cfc0ee97a3f695e"
+url = "https://github.com/tpm2-software/tpm2-tss/releases/download/4.2.3/tpm2-tss-4.2.3.tar.gz.asc"
+sha512 = "298235a3e9a4bb98fd8d930a8f5852ebfbca6585516773fd2db464f4dff8a5113da75355968629312d470574b1df441575c10b0266c7ac4c9b872d1d16cc9f86"
 
 [build-dependencies]
 glibc = { path = "../glibc" }
