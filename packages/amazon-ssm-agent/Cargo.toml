@@ -12,8 +12,8 @@ path = "../packages.rs"
 releases-url = "https://github.com/aws/amazon-ssm-agent/releases"
 
 [[package.metadata.build-package.external-files]]
-url = "https://github.com/aws/amazon-ssm-agent/archive/3.3.5828.0/amazon-ssm-agent-3.3.5828.0.tar.gz"
-sha512 = "1d7f3b08cd1c7564a1c9e0e2fe125640d1204de5460ab477abd04d460c16b08101a32f200f666892cfaf705b89f70c3818ecf277273b46cbdf410bb4386d7667"
+url = "https://github.com/aws/amazon-ssm-agent/archive/3.3.6133.0/amazon-ssm-agent-3.3.6133.0.tar.gz"
+sha512 = "f6daf8671a406d7cc3332e56a65894c2af298e806e1269e90a765b7df08954352cd76d5d3f69b4195924bc2d8a39ddff4a27e07681e6e126440257a0682a2e6d"
 
 [build-dependencies]
 glibc = { path = "../glibc" }
