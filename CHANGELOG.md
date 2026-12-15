@@ -1,3 +1,56 @@
+# v19.0.0 (2026-12-15)
+
+## OS Changes
+* Drop `kubernetes-1.31` and `ecr-credential-provider-1.31` packages ([#1129])
+* Support per-server time source configuration in `chrony` ([#1081])
+* Enforce FIPS at runtime instead of build time for first party programs ([#937], [#1115], [#1131], [#1130], [#1154], [#1167])
+
+### Third Party Package Updates
+* Update `amazon-ssm-agent` ([#1151])
+* Update `runc` ([#1150])
+* Update `libelf`, `libncurses` ([#1160])
+* Use `bundle-patches` for `dranet` and `notation` ([#1170])
+* Update `aws-iam-authenticator`, `aws-otel-collector`, `containerd-2.3` ([#1163])
+* Update `kubernetes-1.32`, `kubernetes-1.33`, `kubernetes-1.34`, `kubernetes-1.35`, `kubernetes-1.36`, `kubernetes-1.37` to latest ([#1163])
+* Update `aws-iam-authenticator`, `aws-signing-helper` ([#1184])
+* Update `ecr-credential-provider-1.32`, `ecr-credential-provider-1.33`, `ecr-credential-provider-1.34`, `ecr-credential-provider-1.35`, `ecr-credential-provider-1.36`, `ecr-credential-provider-1.37` to latest ([#1184])
+* Update `amazon-ssm-agent` ([#1187])
+* Update `host-ctr` Go dependencies ([#1182])
+
+## Build Changes
+* Bump `bottlerocket-sdk` to v0.84.0 ([#1173], [#1147])
+* Update to `twoliter` v0.28.0 ([#1172])
+* Bump `bottlerocket-settings-models` to 0.34.0 ([#1181])
+
+## Orchestrator Changes
+
+### Kubernetes
+* Update `eni-max-pods` with new instance types and remove `a1` instance types ([#1164])
+* Support disabling health checks in `nvidia-k8s-device-plugin` ([#1153])
+
+[#937]: https://github.com/bottlerocket-os/bottlerocket-core-kit/pull/937
+[#1081]: https://github.com/bottlerocket-os/bottlerocket-core-kit/pull/1081
+[#1115]: https://github.com/bottlerocket-os/bottlerocket-core-kit/pull/1115
+[#1129]: https://github.com/bottlerocket-os/bottlerocket-core-kit/pull/1129
+[#1130]: https://github.com/bottlerocket-os/bottlerocket-core-kit/pull/1130
+[#1131]: https://github.com/bottlerocket-os/bottlerocket-core-kit/pull/1131
+[#1150]: https://github.com/bottlerocket-os/bottlerocket-core-kit/pull/1150
+[#1151]: https://github.com/bottlerocket-os/bottlerocket-core-kit/pull/1151
+[#1153]: https://github.com/bottlerocket-os/bottlerocket-core-kit/pull/1153
+[#1154]: https://github.com/bottlerocket-os/bottlerocket-core-kit/pull/1154
+[#1160]: https://github.com/bottlerocket-os/bottlerocket-core-kit/pull/1160
+[#1163]: https://github.com/bottlerocket-os/bottlerocket-core-kit/pull/1163
+[#1164]: https://github.com/bottlerocket-os/bottlerocket-core-kit/pull/1164
+[#1167]: https://github.com/bottlerocket-os/bottlerocket-core-kit/pull/1167
+[#1170]: https://github.com/bottlerocket-os/bottlerocket-core-kit/pull/1170
+[#1172]: https://github.com/bottlerocket-os/bottlerocket-core-kit/pull/1172
+[#1173]: https://github.com/bottlerocket-os/bottlerocket-core-kit/pull/1173
+[#1181]: https://github.com/bottlerocket-os/bottlerocket-core-kit/pull/1181
+[#1182]: https://github.com/bottlerocket-os/bottlerocket-core-kit/pull/1182
+[#1184]: https://github.com/bottlerocket-os/bottlerocket-core-kit/pull/1184
+[#1187]: https://github.com/bottlerocket-os/bottlerocket-core-kit/pull/1187
+
+
 # v18.1.1 (2026-12-02)
 
 ## OS Changes
