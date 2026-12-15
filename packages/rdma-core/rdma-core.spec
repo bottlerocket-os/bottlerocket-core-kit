@@ -8,7 +8,7 @@
 %global _cross_cxxflags %{_cross_cflags}
 
 Name: %{_cross_os}rdma-core
-Version: 65.0
+Version: 66.0
 Release: 1%{?dist}
 Summary: RDMA core userspace infrastructure, including core libraries and util programs.
 License: Linux-OpenIB AND MIT
@@ -110,6 +110,7 @@ install -p -m 0644 %{S:200} %{buildroot}%{_cross_datadir}/logdog.d
 
 # Exclude all the unused libs
 %exclude %{_cross_libdir}/ibacm*
+%exclude %{_cross_libdir}/libbnxt_re*
 %exclude %{_cross_libdir}/libhns*
 %exclude %{_cross_libdir}/libionic*
 %exclude %{_cross_libdir}/libmana*
