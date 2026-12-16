@@ -1,3 +1,10 @@
+# v19.0.1 (2026-12-16)
+
+## OS Changes
+* Update first-party `tough` dependency to 0.24.1 ([#1188])
+
+[#1188]: https://github.com/bottlerocket-os/bottlerocket-core-kit/pull/1188
+
 # v19.0.0 (2026-12-15)
 
 ## OS Changes

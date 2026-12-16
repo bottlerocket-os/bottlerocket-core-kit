@@ -6199,9 +6199,9 @@ checksum = "06bdbd8cfc056b8d2e2e85f29b56a3bdbecb527cef81eb39e3e7b98af4652770"
 
 [[package]]
 name = "tough"
-version = "0.24.0"
+version = "0.24.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "35b378d98765c2ae9cdc3e9963ea7e670da8cdd9ee39611b8d722083c7f1ac11"
+checksum = "a2d813f19ab566fcfa7e16ac9ccefa2a980d6c6969865cc6c0834e1e4804b235"
 dependencies = [
  "async-recursion",
  "async-trait",
