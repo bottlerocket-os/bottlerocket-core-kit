@@ -6,7 +6,7 @@ std = { version = "v1", helpers = ["if_not_null", "toml_encode"]}
 {{#each settings.host-containers}}
 [host-containers."{{{@key}}}"]
 {{#if_not_null this.source}}
-source = "{{{this.source}}}"
+source = {{ toml_encode this.source }}
 {{/if_not_null}}
 {{#if_not_null this.enabled}}
 enabled = {{this.enabled}}

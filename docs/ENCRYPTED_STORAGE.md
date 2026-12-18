@@ -55,7 +55,7 @@ Additional PCRs used for measurements (not bound to keys):
 
 | PCR | Purpose | Usage |
 |-----|---------|-------|
-| 8 | OS settings | Measured after configuration completes |
+| 8 | EC2 user data and OS settings | Measured before and after configuration completes |
 | 10 | (Reserved) | Reserved for future use |
 
 **PCR selection logic:**
@@ -338,17 +338,65 @@ unit waits only on the raw device node, not the by-partlabel symlink recreated b
 
 Bottlerocket extends TPM2 PCRs at various boot stages to establish a cryptographic chain of trust.
 
-### PCR 8: OS Settings
+### PCR 8: User Data and OS Settings
+
+PCR 8 is extended exactly twice per boot, in this order.
+
+#### EC2 user data
+
+**Service:** `measure-user-data.service`
+
+**What's measured:** TOML user data, optionally gzip-compressed, is measured as the literal prefix `ec2-imds-user-data:v2:` followed by its OLPC canonical JSON and a newline, with these changes:
+
+- [`settings.aws.region` is removed](#region)
+- [The registry is removed from container image sources](#container-image-sources)
+- [Floats are measured as strings](#floats)
+
+User data that is not TOML, or that contains a datetime or a non-finite float, is measured as the literal prefix `ec2-imds-user-data:v1:` followed by its raw bytes. Absent user data is measured as the literal `ec2-imds-user-data:v1:absent`.
+
+**When:** After `tpm2.target`, before `early-boot-config.service` and `settings-applier.service`
+
+**Purpose:** Bind the configuration supplied at launch before it is applied
+
+#### OS settings
 
 **Service:** `measure-settings.service`
 
-**What's measured:** Canonicalized OS settings from the API
+**What's measured:** The OLPC canonical JSON of the settings followed by a newline, with these changes:
+
+- `settings.updates.seed` and `settings.network.hostname` are removed
+- [`settings.aws.region` is removed](#region)
+- [The registry is removed from container image sources](#container-image-sources)
+- [Floats are measured as strings](#floats)
 
 **When:** After `settings-applier.service` and `apiserver.service`, before `bootstrap-commands.service`
 
 **Purpose:** Detect unauthorized configuration changes
 
 **Note:** This measurement occurs before any external configuration can be applied and before any external code can run.
+
+#### Region
+
+PCR 8 excludes `settings.aws.region`. Measuring it would give an otherwise identical fleet a different PCR 8 value in every region.
+
+#### Container image sources
+
+PCR 8 excludes the registry from the `source` of every host container and bootstrap container. The first path component of a source is treated as a registry when it contains a `.` or a `:`, or is `localhost`, and it is a hostname with an optional numeric port, such as `registry.example.com:5000`. Any other source, including one with an IPv6 address as its registry, is measured unchanged.
+
+For example, in `328549459982.dkr.ecr.us-west-2.amazonaws.com/bottlerocket-admin:v0.21.6` the registry is `328549459982.dkr.ecr.us-west-2.amazonaws.com`, and PCR 8 measures `bottlerocket-admin:v0.21.6`. A source without a registry, such as `nginx:latest`, is measured unchanged.
+
+Pin sources with a digest so the measurement identifies the image content. See [Security Guidance](https://github.com/bottlerocket-os/bottlerocket/blob/develop/SECURITY_GUIDANCE.md#pin-host-and-bootstrap-container-sources-by-digest).
+
+#### Floats
+
+OLPC canonical JSON has no encoding for floats, so each float is measured as a string of its shortest round-trip decimal form. Integers are unchanged. For example, this user data:
+
+```toml
+[settings.kubernetes]
+memory-throttling-factor = 0.80
+```
+
+is measured as `{"settings":{"kubernetes":{"memory-throttling-factor":"0.8"}}}`.
 
 ### PCR 9: Kernel Command Line
 
@@ -479,6 +527,11 @@ tpm2_pcrextend <pcr>:sha256=<hash>,sha384=<hash>,sha512=<hash>
 - Firmware-level compromises before measurements
 - Physical TPM attacks (requires specialized equipment)
 - Cold boot attacks (DRAM remanence)
+- Substitution of a host or bootstrap container image behind an unchanged tag
+
+#### Container image sources in PCR 8
+
+PCR 8 does not attest the registry a container image is pulled from, and a tag can be re-pointed to different content without changing PCR 8. See [Security Guidance](https://github.com/bottlerocket-os/bottlerocket/blob/develop/SECURITY_GUIDANCE.md#pin-host-and-bootstrap-container-sources-by-digest) for pinning sources by digest.
 
 ### Key Security
 
