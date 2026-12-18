@@ -12,7 +12,7 @@ use serde::{Deserialize, Serialize};
 use signal_hook::consts::SIGTERM;
 use signal_hook::iterator::Signals;
 use signpost::State;
-use simplelog::{Config as LogConfig, LevelFilter, SimpleLogger};
+use simplelog::{ColorChoice, Config as LogConfig, LevelFilter, TermLogger, TerminalMode};
 use snafu::{ErrorCompat, OptionExt, ResultExt};
 use std::convert::{TryFrom, TryInto};
 use std::path::Path;
@@ -524,8 +524,15 @@ async fn main_inner() -> Result<()> {
     // Parse and store the arguments passed to the program
     let arguments = parse_args(std::env::args());
 
-    // SimpleLogger will send errors to stderr and anything less to stdout.
-    SimpleLogger::init(arguments.log_level, LogConfig::default()).context(error::LoggerSnafu)?;
+    // TerminalMode::Stderr will send all logs to stderr, as thar-be-updates only expects the json
+    // output of updog on stdout.
+    TermLogger::init(
+        arguments.log_level,
+        LogConfig::default(),
+        TerminalMode::Stderr,
+        ColorChoice::Never,
+    )
+    .context(error::LoggerSnafu)?;
 
     bottlerocket_crypto_provider::install_provider().context(error::CryptoProviderSnafu)?;
 

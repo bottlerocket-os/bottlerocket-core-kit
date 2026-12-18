@@ -63,7 +63,6 @@
 //!   filter out everything — resulting in an empty provider with no cipher
 //!   suites or kx groups, and all TLS connections would fail.
 
-use log::info;
 use rustls::crypto::{aws_lc_rs, CryptoProvider};
 use snafu::{ResultExt, Snafu};
 
@@ -139,13 +138,11 @@ fn default_provider() -> CryptoProvider {
 
 /// Returns the appropriate `CryptoProvider` based on runtime FIPS detection.
 pub fn provider() -> Result<CryptoProvider, Error> {
-    let (crypto_mode, provider) = if fips_enabled()? {
-        ("FIPS", fips_provider())
+    Ok(if fips_enabled()? {
+        fips_provider()
     } else {
-        ("default", default_provider())
-    };
-    info!("Using {} CryptoProvider", crypto_mode);
-    Ok(provider)
+        default_provider()
+    })
 }
 
 /// Detect FIPS mode and install the appropriate `CryptoProvider` as the global default.
