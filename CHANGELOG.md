@@ -1,3 +1,10 @@
+# v19.0.2 (2026-12-18)
+
+## OS Changes
+* Fix `updog` logs breaking `thar-be-updates` checks ([#1190])
+
+[#1190]: https://github.com/bottlerocket-os/bottlerocket-core-kit/pull/1190
+
 # v19.0.1 (2026-12-16)
 
 ## OS Changes
