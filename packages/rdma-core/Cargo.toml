@@ -12,8 +12,8 @@ path = "../packages.rs"
 releases-url = "https://github.com/linux-rdma/rdma-core/releases"
 
 [[package.metadata.build-package.external-files]]
-url = "https://github.com/linux-rdma/rdma-core/releases/download/v65.0/rdma-core-65.0.tar.gz"
-sha512 = "2695b1fe25d7b1b8c76873c3da920c45cb1bf1429910e5f4f7d756530a2ef7c29ed8d5229b037112e0eed186ae99c3f2725366720802ae5c2eda0ed43c5c4257"
+url = "https://github.com/linux-rdma/rdma-core/releases/download/v66.0/rdma-core-66.0.tar.gz"
+sha512 = "bc7a4940218b9665cc1299e5d9dd8ef9f0e9f078ebe77bbce607a7439054400863e7d7d2ac005404e6bba96f13da5920bac09ec555958b15a2bb6203bfb89f4f"
 
 [build-dependencies]
 glibc = { path = "../glibc" }

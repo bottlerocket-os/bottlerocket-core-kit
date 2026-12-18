@@ -1,5 +1,5 @@
 Name: %{_cross_os}libinih
-Version: 62
+Version: 63
 Release: 1%{?dist}
 Summary: Simple INI file parser library
 License: BSD-3-Clause
