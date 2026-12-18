@@ -38,7 +38,7 @@ async fn render(version: u8, merge: Option<bool>) -> String {
         .unwrap()
 }
 
-#[test_matrix(33..=37, [None, Some(false), Some(true)])]
+#[test_matrix(33..=38, [None, Some(false), Some(true)])]
 #[tokio::test]
 async fn merge_defaults_is_opt_in_on_supported_versions(version: u8, enabled: Option<bool>) {
     let rendered = render(version, enabled).await;

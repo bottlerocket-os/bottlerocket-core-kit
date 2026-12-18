@@ -1,0 +1,21 @@
+[package]
+# "." is not allowed in crate names, but we want a friendlier name for the
+# directory and spec file, so we override it below.
+name = "kubernetes-1_38"
+version = "0.1.0"
+edition = "2021"
+publish = false
+build = "../build.rs"
+
+[lib]
+path = "../packages.rs"
+
+[package.metadata.build-package]
+package-name = "kubernetes-1.38"
+
+[[package.metadata.build-package.external-files]]
+url = "https://distro.eks.amazonaws.com/kubernetes-1-38/releases/1/artifacts/kubernetes/v1.38.0/kubernetes-src.tar.gz"
+sha512 = "d1f8502af5bc54378a1842ff8753069993a6cf392f509cd814fb8fcde5345552f9c4eca1feb1a6758fe841cb8a6a9a3d9758f4ef0042f13129cbfffdaf66cc7a"
+
+[build-dependencies]
+glibc = { path = "../glibc" }
