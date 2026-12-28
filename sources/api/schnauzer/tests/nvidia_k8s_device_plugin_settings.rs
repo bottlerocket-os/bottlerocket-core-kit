@@ -1,6 +1,6 @@
 use schnauzer::v2::import::{JsonSettingsResolver, StaticHelperResolver};
 use serde_json::{json, Value};
-use test_case::test_matrix;
+use test_case::{test_case, test_matrix};
 
 struct Importer {
     settings_resolver: JsonSettingsResolver,
@@ -12,6 +12,7 @@ schnauzer::impl_template_importer!(Importer, JsonSettingsResolver, StaticHelperR
 const DEFAULT: &str = "nvidia-k8s-device-plugin-exec-start-conf";
 const COMPAT: &str = "nvidia-k8s-device-plugin-exec-start-conf-compat";
 const DISABLE_HEALTHCHECKS_ENV_PREFIX: &str = "Environment=DP_DISABLE_HEALTHCHECKS=";
+const CONF: &str = "nvidia-k8s-device-plugin-conf.in";
 
 async fn render(template: &str, nvidia: Option<Value>) -> String {
     let mut settings = json!({"settings": {"kubelet-device-plugins": {}}});
@@ -109,4 +110,15 @@ async fn omits_disable_health_checks_when_plugin_disabled(template: &str, value:
 async fn renders_nothing_without_nvidia_settings(template: &str) {
     let rendered = render(template, None).await;
     assert!(rendered.trim().is_empty());
+}
+
+#[test_case(Some(json!({"gdrcopy-enabled": true})), true; "enabled")]
+#[test_case(Some(json!({"gdrcopy-enabled": false})), false; "disabled")]
+#[test_case(Some(json!({"pass-device-specs": true})), false; "unset")]
+#[test_case(None, false; "no nvidia settings")]
+#[tokio::test]
+async fn renders_gdrcopy_enabled_flag(nvidia: Option<Value>, expected: bool) {
+    let rendered = render(CONF, nvidia).await;
+    let config: serde_yaml::Value = serde_yaml::from_str(&rendered).unwrap();
+    assert_eq!(config["flags"]["gdrcopyEnabled"].as_bool(), Some(expected));
 }
