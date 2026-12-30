@@ -1,8 +1,8 @@
 %global goproject github.com/opencontainers
 %global gorepo runc
 %global goimport %{goproject}/%{gorepo}
-%global commit 6d1032fdfb7d3432125806826b50b37ac42b6b23
-%global gover 1.4.4
+%global commit 553be1d247172e1ad6487c867e509ff153165b18
+%global gover 1.4.5
 
 %global _dwz_low_mem_die_limit 0
 
