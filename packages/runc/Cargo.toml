@@ -12,14 +12,14 @@ path = "../packages.rs"
 releases-url = "https://github.com/opencontainers/runc/releases/"
 
 [[package.metadata.build-package.external-files]]
-url = "https://github.com/opencontainers/runc/releases/download/v1.4.4/runc.tar.xz"
-path = "runc-v1.4.4.tar.xz"
-sha512 = "1a4f5df946dffbbe9ac37dec9cb20e7121b9234f291bed8a29da4ca6e76ea2609eb9556ce1dcd0b003218da85328454271344d838e0795625b59ce3674078422"
+url = "https://github.com/opencontainers/runc/releases/download/v1.4.5/runc.tar.xz"
+path = "runc-v1.4.5.tar.xz"
+sha512 = "e8205172d3f7fc539a022e3712e3e5d52ead10edf6edd9c764f0a0f059221b98d22c160fd9aed2141c6adac017a6f16d6e12b2b88ba31cc0669f37c51a4a2aed"
 
 [[package.metadata.build-package.external-files]]
-url = "https://github.com/opencontainers/runc/releases/download/v1.4.4/runc.tar.xz.asc"
-path = "runc-v1.4.4.tar.xz.asc"
-sha512 = "a6c371ea626f51c9fe41de501e382c97cc5eb8e79f488d89a34681b7224654a9c094652d2b4a5f9396d68ab60458507aaaa03e39747b03184d9afe074052adb5"
+url = "https://github.com/opencontainers/runc/releases/download/v1.4.5/runc.tar.xz.asc"
+path = "runc-v1.4.5.tar.xz.asc"
+sha512 = "49f59e34d78596b7a968c6c4a78fb64ac1fda92a9382d1592bf0432659c6fe5cf948f70ec731dd1b55fe12e96d4aa9f56e64ddd006a6cd75eed0fe913ef6f1af"
 
 [build-dependencies]
 glibc = { path = "../glibc" }
