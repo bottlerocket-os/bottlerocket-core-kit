@@ -15,6 +15,7 @@ flags:
   migStrategy: "none"
   {{/if}}
   mofedEnabled: false
+  gdrcopyEnabled: {{default false settings.kubelet-device-plugins.nvidia.gdrcopy-enabled}}
   failOnInitError: true
   nvidiaDriverRoot: "/"
 {{#if settings.kubelet-device-plugins.nvidia.device-sharing-strategy}}
