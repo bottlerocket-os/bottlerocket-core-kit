@@ -339,6 +339,13 @@ func runCtr(containerdSocket string, namespace string, containerID string, sourc
 			withDefaultMounts(containerName, persistentDir),
 			// Mount the container's rootfs with an SELinux label that makes it writable
 			withMountLabel("system_u:object_r:secret_t:s0"),
+			// Raise the open file limits above the default of 1024 to match the
+			// default `settings.oci-defaults` resource limits for CRI containers
+			oci.WithRlimit(&runtimespec.POSIXRlimit{
+				Type: "RLIMIT_NOFILE",
+				Hard: 1048576,
+				Soft: 65536,
+			}),
 		}
 
 		// Select the set of specOpts based on the container type
